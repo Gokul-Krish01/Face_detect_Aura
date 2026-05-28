@@ -57,6 +57,7 @@ def crop(content):
 
 @app.post("/count")
 async def count(img1:UploadFile=File(...)):
+    start=time.time()
     
     content= await img1.read()
     nparr=np.frombuffer(content,np.uint8)
@@ -69,10 +70,11 @@ async def count(img1:UploadFile=File(...)):
         count=len(result.detections)
     else:
         count=0
-    
+    end=time.time()
     return {
         "status":"success",
-        "count":count
+        "count":count,
+        "time":end-start
     }
 
 @app.post("/verify")

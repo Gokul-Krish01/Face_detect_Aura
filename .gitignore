@@ -1,10 +1,8 @@
 myenv/
 _pycache__/
-*.pyc
-*.pyo
-*.pyd
 .vscode
 *.tflite
 *.onnx
 Photos
 faces
+*.pem
